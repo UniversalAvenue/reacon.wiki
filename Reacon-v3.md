@@ -23,6 +23,7 @@ function FooBar() {
 }
 FooBar.displayName = 'FooBar';
 FooBar.defaultProps = ...;
+return FooBar;
 ```
 
 ```javascript
@@ -38,6 +39,19 @@ FooBar.defaultProps = ...;
       }
     ],
   },
+  higher: [
+    {
+      type: 'connect',
+      arguments: [
+        {
+          type: 'query',
+          arguments: [
+           { name: 'state.data.name' }
+          ],
+        }
+      ],
+    },
+  ],
   defaultProps: {
     static: true,
   },
@@ -50,4 +64,5 @@ function FooBar(props) {
 }
 FooBar.displayName = 'FooBar';
 FooBar.defaultProps = ...;
+return connect(query({ name: 'state.data.name' }})(Foobar);
 ```
